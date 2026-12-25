@@ -1,6 +1,6 @@
 package ms_orders.repository;
 
-import ms_orders.model.Order;
+import ms_common.model.Order;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;

@@ -1,7 +1,7 @@
 package ms_orders.controller;
 
 import ms_orders.dto.response.OrdersResponse;
-import ms_orders.model.Order;
+import ms_common.model.Order;
 import ms_orders.service.OrdersService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
