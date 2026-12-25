@@ -1,6 +1,6 @@
 package ms_users.service;
 
-import ms_users.model.User;
+import ms_common.model.User;
 import org.springframework.stereotype.Service;
 import ms_users.repository.UsersRepository;
 

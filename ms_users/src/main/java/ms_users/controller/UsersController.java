@@ -1,7 +1,7 @@
 package ms_users.controller;
 
 import ms_users.dto.response.UsersResponse;
-import ms_users.model.User;
+import ms_common.model.User;
 import ms_users.service.UsersService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

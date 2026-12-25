@@ -1,6 +1,6 @@
 package ms_users.repository;
 
-import ms_users.model.User;
+import ms_common.model.User;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
