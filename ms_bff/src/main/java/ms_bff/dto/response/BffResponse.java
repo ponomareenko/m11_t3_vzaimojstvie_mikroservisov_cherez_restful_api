@@ -9,7 +9,6 @@ public record BffResponse(
         String phone,
         String email,
         long orderId,
-//        long userId,
         int sum,
         String currency,
         List<String> positions
