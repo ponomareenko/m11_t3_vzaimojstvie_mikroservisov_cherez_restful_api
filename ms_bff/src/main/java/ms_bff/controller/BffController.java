@@ -4,6 +4,7 @@ import ms_bff.dto.response.BffResponse;
 import ms_bff.model.Bff;
 import ms_common.model.Order;
 import ms_common.model.User;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,21 +15,27 @@ import org.springframework.web.client.RestClient;
 public class BffController {
     private final RestClient restClient = RestClient.create();
 
+    @Value("${uri.user}")
+    private String uriUser;
+
+    @Value("${uri.order}")
+    private String uriOrder;
+
     @GetMapping("/api/site-bff/user/{userId}")
     public ResponseEntity<BffResponse> getBff(@PathVariable("userId") long userId) {
         User user = restClient.get()
-                .uri("http://localhost:8081/api/users/{userId}", userId)
+                .uri(uriUser + userId)
                 .retrieve()
                 .body(User.class);
 
         Order order = restClient.get()
-                .uri("http://localhost:8082/api/orders/by-user/{userId}", userId)
+                .uri(uriOrder + userId)
                 .retrieve()
                 .body(Order.class);
 
         Bff bff = new Bff(user, order);
 
-        if (bff == null) {
+        if (user == null || order == null) {
             return ResponseEntity.notFound().build();
         }
 
